@@ -1,0 +1,37 @@
+{
+  "name": "ai-automate-website-demo",
+  "version": "1.0.0",
+  "description": "Professional AI automation landing page demo - clean, secure, and modern.",
+  "main": "index.html",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --ui",
+    "lint": "eslint assets/js/",
+    "lint:fix": "eslint assets/js/ --fix",
+    "format": "prettier --write \"**/*.{html,css,js,json,md}\"",
+    "format:check": "prettier --check \"**/*.{html,css,js,json,md}\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JJdevbyte/AI-Automate-website-demo.git"
+  },
+  "keywords": [
+    "ai",
+    "automation",
+    "landing-page",
+    "secure",
+    "tailwind"
+  ],
+  "author": "JJdevbyte",
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/JJdevbyte/AI-Automate-website-demo/issues"
+  },
+  "homepage": "https://github.com/JJdevbyte/AI-Automate-website-demo#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.1"
+  }
+}

@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code / Agent artifacts
+.claude/
+.geminiignore
+GEMINI.md
+MEMORY.md
+
+# Build/Dist (if added later)
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.*.local

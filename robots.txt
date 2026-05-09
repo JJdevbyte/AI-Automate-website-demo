@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://JJdevbyte.github.io/AI-Automate-website-demo/sitemap.xml

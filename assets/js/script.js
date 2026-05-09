@@ -5,13 +5,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (mobileMenuBtn && mobileMenu) {
         mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', !isHidden);
         });
 
         // Close mobile menu when clicking a link
         mobileMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
             });
         });
     }
@@ -32,6 +34,70 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Dynamic Year
+    const yearSpan = document.getElementById('current-year');
+    if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+    }
+
+    // Scroll to Top
+    const scrollToTopBtn = document.getElementById('scroll-to-top');
+    if (scrollToTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollToTopBtn.classList.add('opacity-100', 'translate-y-0');
+                scrollToTopBtn.classList.remove('opacity-0', 'translate-y-10');
+            } else {
+                scrollToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+                scrollToTopBtn.classList.add('opacity-0', 'translate-y-10');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+    // Stats Counter Animation
+    const stats = document.querySelectorAll('.stat-number');
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = entry.target;
+                const count = +target.getAttribute('data-target');
+                const duration = 1000; // 1 second duration
+                const startTime = performance.now();
+                
+                const updateCount = (currentTime) => {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    // Ease out expo formula
+                    const easedProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                    const current = Math.ceil(easedProgress * count);
+                    
+                    target.textContent = current + (target.dataset.target === '3' ? 'x' : '+');
+                    if (target.dataset.target === '98') target.textContent = current + '%';
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        target.textContent = count + (target.dataset.target === '3' ? 'x' : '+');
+                        if (target.dataset.target === '98') target.textContent = count + '%';
+                    }
+                };
+                
+                requestAnimationFrame(updateCount);
+                statsObserver.unobserve(target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    stats.forEach(stat => statsObserver.observe(stat));
 
     // Scroll animations
     const observerOptions = {
@@ -78,6 +144,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
+
+            // Honeypot check (Spam Protection)
+            const honeypot = document.getElementById('website_honeypot');
+            if (honeypot && honeypot.value !== '') {
+                console.warn('Spam bot detected');
+                return;
+            }
 
             const name = document.getElementById('name').value.trim();
             const email = document.getElementById('email').value.trim();
@@ -131,6 +204,16 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 nav.classList.remove('shadow-lg');
             }
+        });
+    }
+
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/service-worker.js')
+                .catch(error => {
+                    /* Silent fail for SW registration in dev/local environments */
+                });
         });
     }
 });

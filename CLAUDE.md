@@ -16,37 +16,34 @@ This is a single-page landing website for "AI Automate" — a business offering 
 
 ```
 /
-├── index.html          # Complete single-page site
+├── index.html          # Clean structure-only HTML
+├── assets/
+│   ├── css/
+│   │   └── style.css   # Externalized styling
+│   └── js/
+│       └── script.js    # Externalized logic (secure DOM APIs)
+├── .github/
+│   └── workflows/      # CI/CD & Security automation
 ├── .claude/
 │   └── projects/       # Claude Code project memory
 └── CLAUDE.md           # This file
 ```
 
-## Key Sections
+## Security Standards
 
-- **Hero**: Animated particles, stats counters, dual CTA buttons
-- **Services**: 3 cards (Website Making, AI Agents, AI Automation)
-- **Process**: 4-step timeline (Consult → Design → Develop → Launch)
-- **Testimonials**: 3 client quotes with avatars
-- **Contact**: Form with validation and success feedback
-- **Footer**: Social links and copyright
+- **CSP**: Content Security Policy implemented via meta tag.
+- **SRI**: Subresource Integrity hashes required for all external CDN links.
+- **XSS Prevention**: 
+  - No `innerHTML` usage; prefer `textContent`, `createElement`, and `replaceChildren()`.
+  - Inline scripts and styles are prohibited (move to external files).
+- **Privacy**: `Referrer-Policy: strict-origin-when-cross-origin` enforced.
 
-## Features
+## Development Workflow
 
-- Responsive (mobile hamburger menu included)
-- Scroll-triggered fade-in animations via IntersectionObserver
-- Form validation (name, email, service selection, message)
-- Particle background effect in hero section
-
-## Customization Notes
-
-- Colors: Cyan `#00f0ff`, Purple `#a855f7`, Dark background `#0a0a0f`
-- Fonts and icons loaded from CDN — no local assets
-- Footer year is hardcoded as "2025" — update as needed
-- Form submission is simulated (no backend) — integrate with email service
-
-## Making Changes
-
-1. Direct edits to `index.html` are sufficient
-2. Test responsive layout at mobile width (375px) and desktop (1200px+)
-3. Verify form validation works before any contact section changes
+1. **Making Changes**: 
+   - CSS updates go to `assets/css/style.css`.
+   - JavaScript logic goes to `assets/js/script.js`.
+   - Structural changes go to `index.html`.
+2. **Security Checks**: Run `python scripts/security_scan.py` (if available) before committing.
+3. **Testing**: Verify responsive layout at mobile width (375px) and desktop (1200px+).
+4. **Commits**: Use conventional commit messages (e.g., `feat:`, `fix:`, `ref:`).
